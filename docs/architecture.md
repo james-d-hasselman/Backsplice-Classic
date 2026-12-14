@@ -3,6 +3,7 @@
 ## Contents
 
 - [1. Introduction](#1-introduction)
+  - [1.1 Quality Goals](#11-quality-goals)
 - [2. Constraints](#2-constraints)
 - [3. Context and Scope](#3-context-and-scope)
 - [4. Solution Strategy](#4-solution-strategy)
@@ -39,6 +40,8 @@
   - [9.7 Fall Back When a Program Has No Template](#97-fall-back-when-a-program-has-no-template)
   - [9.8 Later Decisions](#98-later-decisions)
 - [10 Quality Requirements](#10-quality-requirements)
+  - [10.1 Implicit Goals of the Current Design](#101-implicit-goals-of-the-current-design)
+  - [10.2 Quality Scenarios for the Redesign](#102-quality-scenarios-for-the-redesign)
 - [11 Risks and Technical Debt](#11-risks-and-technical-debt)
   - [11.1 Risks](#111-risks)
   - [11.2 Technical Debt](#112-technical-debt)
@@ -59,6 +62,22 @@ Doubleknot to register scouts for merit badge courses. Backsplice processes the
 output from Doubleknot to create rosters for each merit badge course.
 Instructors can use the rosters to track the progress of each scout throughout
 the week.
+
+### 1.1 Quality Goals
+
+[↑ Contents](#contents)
+
+The overall goal of the redesign is for Backsplice to be easy to maintain and
+change. These goals guide later decisions. The current design was not built to
+meet them; the goals it was built to achieve are in section
+[10.1](#101-implicit-goals-of-the-current-design). Each goal below has a
+scenario in section [10.2](#102-quality-scenarios-for-the-redesign).
+
+| Priority | Quality goal |
+| --- | --- |
+| 1 | Every feature is covered by automated tests. The tests cover everything around the external services, not the real implementations of those services. |
+| 2 | The implementations of external services, such as printing and reading and writing paperwork, are easy to swap out. |
+| 3 | The user interface is easy to swap out for a new one. |
 
 ## 2. Constraints
 
@@ -1817,6 +1836,10 @@ separate ADRs:
 
 [↑ Contents](#contents)
 
+### 10.1 Implicit Goals of the Current Design
+
+[↑ Contents](#contents)
+
 No quality requirements were defined when Backsplice was written. The goals
 below were not documented, but they drove the architecture decisions in
 section [9](#9-architecture-decisions) and describe what the current design is built to achieve.
@@ -1833,6 +1856,19 @@ section [9](#9-architecture-decisions) and describe what the current design is b
 Qualities that were not goals, and that the design does not specifically
 address, include data consistency between the roster copy and paperwork,
 error handling and recovery, and support for more than one user.
+
+### 10.2 Quality Scenarios for the Redesign
+
+[↑ Contents](#contents)
+
+The scenarios are listed in the priority order of the goals in section
+[1.1](#11-quality-goals).
+
+| Priority | Quality goal | Scenario |
+| --- | --- | --- |
+| 1 | Tested features | When the developer changes a feature such as Drop, they first write a failing test for the new behavior. The change is successful when that test passes and no other test fails. The tests run without Excel, a printer, or the user interface. |
+| 2 | Replaceable external services | When the developer replaces the print service, they create a new implementation of the print service interface and swap it in, in a single place. |
+| 3 | Replaceable user interface | When the developer replaces the Windows Forms user interface, they build a new one from scratch that plugs into the existing feature logic. The feature logic is unchanged and unaware that the user interface has changed. |
 
 ## 11 Risks and Technical Debt
 
